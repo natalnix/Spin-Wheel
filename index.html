@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spin Wheel Undian</title>
+  <meta name="description" content="Roda putar undian untuk membagikan hadiah. Isi daftar peserta, atur nama hadiah dan jumlah pemenang, putar, lalu simpan gambar hasilnya.">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="stage">
+      <h1>Spin Wheel Undian</h1>
+      <div id="stats" aria-live="polite">
+        <div><b id="total"></b>Total peserta</div>
+        <div><b id="won"></b>Sudah keluar</div>
+        <div><b id="left"></b>Sisa peserta</div>
+      </div>
+      <p id="now" aria-live="polite"></p>
+      <div class="wrap">
+        <canvas id="wheel" width="800" height="800" aria-label="Roda undian"></canvas>
+      </div>
+      <button id="spin" class="go">Putar</button>
+    </section>
+
+    <section>
+      <h2 id="count">Peserta</h2>
+      <textarea id="names" aria-label="Daftar peserta, satu nama per baris" placeholder="Satu nama per baris"></textarea>
+      <label><input type="checkbox" id="remove" checked> Hapus pemenang dari daftar peserta</label><br>
+      <label><input type="checkbox" id="auto"> Langsung simpan gambar setiap ada pemenang</label>
+
+      <h2>Hadiah dan jumlah pemenang</h2>
+      <div id="prizes"></div>
+      <button id="add">Tambah hadiah</button>
+
+      <h2>Daftar pemenang</h2>
+      <ol id="list"></ol>
+      <div class="row">
+        <button id="all">Simpan gambar semua pemenang</button>
+        <button id="reset">Ulangi undian</button>
+        <button id="wipe">Hapus riwayat pemenang</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <img id="shot" alt="">
+    <p id="msg">Gambar hasil bisa disimpan, atau langsung screenshot layar ini.</p>
+    <button id="save" class="go">Simpan gambar</button>
+    <button id="close">Lanjut</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
